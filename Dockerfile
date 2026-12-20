@@ -1,6 +1,4 @@
-FROM eclipse-temurin:21-jdk
+FROM python 
 WORKDIR /app
-COPY . /app
-RUN javac Main.java
-EXPOSE 8080
-CMD ["java", "Main"]
+COPY . /app/
+CMD ["python", "rng.py"]
