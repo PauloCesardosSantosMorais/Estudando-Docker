@@ -1,4 +1,15 @@
-FROM python 
+FROM node:14
+
 WORKDIR /app
-COPY . /app/
-CMD ["python", "rng.py"]
+
+COPY package.json .
+
+RUN npm install
+
+COPY . .
+
+EXPOSE 80
+
+VOLUME [ "/app/feedback" ]
+
+CMD [ "node", "server.js" ]
